@@ -1,0 +1,28 @@
+Act as an expert Python UI developer and systems engineer. We are modifying our premium, custom card-based web portal template. Please execute the following layout cleanups and system connections flawlessly in a single run:
+
+1. Clean Header & Top Layout Refinements:
+   - Keep the custom top navigation bar with the existing logo brand asset on the left exactly as it is currently configured. 
+   - Ensure the text header reads exactly "🎓 Frankfuter Overseas". Do not include the word "Consultancy".
+   - Completely remove the green "WhatsApp" button and the "Sign In" button block from the upper right-hand corner of the top header row, leaving that area entirely empty.
+   - ABSOLUTE REMOVAL: Locate and completely delete the text banner line that says "Trusted by 1000+ Kerala students" from the blue hero section layout block.
+
+2. Filter Cleanup & Fee Data Strip-Down:
+   - Clean up the horizontal filter row area: Keep the 'All Degrees' and 'All Languages' filter dropdown options, but completely remove the "Any Fee" search filter option from the interface.
+   - Look at the custom course item cards below: Strip out all fee data displays (e.g., remove the "€0" or any pricing/fee info metrics from the card metadata details row). 
+
+3. Live Google Sheets Integration (Reading from GSHEET_URL):
+   - Replace the static mock dictionary data array currently feeding the custom cards with a live data frame pipeline connected directly to our external Google Sheet database.
+   - Initialize the connection using st.connection("gsheets", type=GSheetsConnection). Program the script to fetch data rows securely by reading the spreadsheet URL from Replit's hidden environment secrets using st.secrets["GSHEET_URL"].
+   - Dynamically map the columns pulled from your live Google Sheet directly to the corresponding placeholders in our custom card layout grid:
+     * Map spreadsheet 'University' column to the institutional text row next to the university logo badge.
+     * Map spreadsheet 'Course Name' column directly to the bold main card header title (e.g., 'MSc Computer Science').
+     * Map spreadsheet 'Country' and 'City' columns into the custom text geolocation icon row right under the title.
+     * Map spreadsheet 'Study Format' (e.g., Master, Bachelor, Full Time) and intake timelines into the inline tag rounded pills.
+
+4. Synchronized Card Searching & Data Funnel Security:
+   - Ensure that typing into the top global search bar ("Search courses, universities...") and modifying the remaining horizontal dropdown filters instantly queries, slices, and re-renders the course card layout grid on the fly.
+   - Maintain the hidden data funnel layer structure: Publicly display only the core standard details inside the initial card views. When a user clicks the yellow accent "Check Eligibility" or "Check Eligibility & Details" button on a specific course card, launch the st.dialog modal popup containing our secure student lead capture form panel.
+
+5. Form Pipelines & Infrastructure Protection:
+   - Ensure the secure lead registration form successfully captures student entries and appends them cleanly as a new row to the designated 'Leads' worksheet tab in the connected live Google Sheet.
+   - Retain the automated counselor WhatsApp deep link generator script and preserve our branded corporate footer layout data block completely uncompromised at the absolute bottom center of the application workspace canvas.
